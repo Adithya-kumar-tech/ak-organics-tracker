@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AK Organics — Inventory, Compost Production & Sales</title>
+<style>
+  :root {
+    --bg: #f6f8f5;
+    --surface: #ffffff;
+    --surface-soft: #f0f4ee;
+    --border: #dce4d8;
+    --text: #182219;
+    --muted: #5c6b5e;
+    --primary: #1f6f43;
+    --primary-dark: #155230;
+    --primary-light: #e6f3ec;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --danger: #b91c1c;
+    --danger-light: #fee2e2;
+    --info: #0369a1;
+    --info-light: #e0f2fe;
+    --shadow: 0 2px 10px rgba(24, 34, 25, 0.05);
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: 48px;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .app-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .brand-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .sync-pill.live {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: #a7d7bc;
+  }
+
+  .sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8c9a8e;
+  }
+
+  .sync-pill.live .sync-dot {
+    background: #16a34a;
+  }
+
+  button, select, input {
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 10px;
+    transition: background 0.15s ease, transform 0.08s ease;
+  }
+
+  button:hover {
+    background: var(--surface-soft);
+  }
+
+  button:active {
+    transform: scale(0.99);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .btn-danger-soft {
+    background: var(--danger-light);
+    color: var(--danger);
+    border-color: #fecaca;
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: var(--shadow);
+  }
+
+  .tab-btn .tab-meta {
+    font-size: 0.76rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .tab-btn.active {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: var(--primary);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .kpi-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 4px 0 2px;
+  }
+
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .card-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .barrel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+  }
+
+  .barrel-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+  }
+
+  .barrel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .barrel-name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+  }
+
+  .barrel-cap {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .barrel-count {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 4px 0;
+  }
+
+  .barrel-weight {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .barrel-controls {
+    display: flex;
+    gap: 6px;
+  }
+
+  .barrel-controls button {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .field input,
+  .field select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--text);
+  }
+
+  .drums-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 12px;
+  }
+
+  .drum-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .drum-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .drum-title {
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .day-badge {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid #a7d7bc;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+
+  .status-worms {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .status-cooling {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .status-ready {
+    background: var(--info-light);
+    color: var(--info);
+  }
+
+  .status-empty {
+    background: #e5e7eb;
+    color: #374151;
+  }
+
+  .drum-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .drum-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .day-group {
+    margin-bottom: 14px;
+  }
+
+  .day-group-header {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    background: var(--surface-soft);
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .log-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.86rem;
+  }
+
+  .log-item:last-child {
+    border-bottom: none;
+  }
+
+  .badge-in {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .badge-out {
+    color: var(--accent);
+    background: var(--accent-light);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 18, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 520px;
+    width: 100%;
+    padding: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 125px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1200;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 10px 0;
+  }
+
+  @media (max-width: 600px) {
+    .tabs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="app-header">
+    <div>
+      <div class="brand-title">🌱 AK Organics</div>
+      <div class="brand-sub">200L Barrel Packets (2 kg) · 10-Drum Compost · Sales &amp; Cloud Sync</div>
+    </div>
+    <div class="header-actions">
+      <div id="syncPill" class="sync-pill" title="Sync status">
+        <span class="sync-dot"></span>
+        <span id="syncStatusText">Local Only</span>
+      </div>
+      <button type="button" id="btnOpenCloud" class="btn-sm">☁️ Cloud Sync</button>
+      <button type="button" id="btnExportCsv" class="btn-sm">⬇️ Export CSV</button>
+      <button type="button" id="btnStartFresh" class="btn-sm btn-danger-soft">Start Fresh (0)</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Main sections">
+    <button type="button" class="tab-btn active" data-tab="inventory">
+      <span>📦 Packet Inventory</span>
+      <span id="tabInvMeta" class="tab-meta">0 pkts · 5 barrels</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="production">
+      <span>🪱 Compost Production</span>
+      <span id="tabProdMeta" class="tab-meta">0 active · 0 worms</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="sales">
+      <span>💰 Sales</span>
+      <span id="tabSalesMeta" class="tab-meta">0 sold · ₹0</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: PACKET INVENTORY -->
+  <section id="panel-inventory" class="tab-panel active">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Stock</div>
+        <div id="kpiTotalPackets" class="kpi-value">0 pkts</div>
+        <div id="kpiTotalBarrels" class="kpi-sub">Across 5 barrels (2 kg/pkt)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Weight</div>
+        <div id="kpiTotalWeight" class="kpi-value">0 kg</div>
+        <div id="kpiWeightSub" class="kpi-sub">All barrels included (0 kg)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Added Today</div>
+        <div id="kpiAddedToday" class="kpi-value">0 pkts</div>
+        <div class="kpi-sub">Packets moved into barrels</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Taken Out Today</div>
+        <div id="kpiOutToday" class="kpi-value">0 pkts</div>
+        <div class="kpi-sub">Sales &amp; manual removals</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">200L Rat-Proof Storage Barrels (2 kg Packets)</div>
+          <div class="card-desc">Tap +1 / -1 for quick adjustments or log a dated movement below.</div>
+        </div>
+        <button type="button" id="btnAddBarrel" class="btn-sm">+ Add Barrel</button>
+      </div>
+      <div id="barrelGrid" class="barrel-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Log Packet Movement</div>
+          <div class="card-desc">Record packets added into a barrel or taken out manually.</div>
+        </div>
+      </div>
+      <form id="movementForm" class="form-grid">
+        <div class="field">
+          <label for="movBarrel">Barrel</label>
+          <select id="movBarrel"></select>
+        </div>
+        <div class="field">
+          <label for="movType">Direction</label>
+          <select id="movType">
+            <option value="IN">Add Packets (+ IN)</option>
+            <option value="OUT">Take Out (- OUT)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="movQty">Packets (2 kg each)</label>
+          <input type="number" id="movQty" min="1" value="1" required />
+        </div>
+        <div class="field">
+          <label for="movNote">Note (optional)</label>
+          <input type="text" id="movNote" placeholder="e.g. Harvest batch, nursery dispatch" />
+        </div>
+        <div class="field">
+          <label for="movDateTime">Date &amp; Time</label>
+          <input type="datetime-local" id="movDateTime" required />
+        </div>
+        <div class="field">
+          <button type="submit" class="btn-primary">Save Movement</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Daily Inventory Movement Log</div>
+          <div class="card-desc">Grouped by date with timestamps and undo option.</div>
+        </div>
+      </div>
+      <div id="inventoryLogs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: COMPOST PRODUCTION -->
+  <section id="panel-production" class="tab-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Drums</div>
+        <div id="kpiActiveDrums" class="kpi-value">0</div>
+        <div class="kpi-sub">Out of 10 compost drums</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Worms Doing Duty</div>
+        <div id="kpiWormsDuty" class="kpi-value">0</div>
+        <div class="kpi-sub">Active earthworm processing</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ready for Harvest</div>
+        <div id="kpiReadyDrums" class="kpi-value">0</div>
+        <div class="kpi-sub">Marked harvest-ready</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Fill / Update Compost Drum (#1 – #10)</div>
+          <div class="card-desc">Track cow dung fill date &amp; time, automatic day count, and earthworm duty status.</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="btnFillYesterday" class="btn-sm">Yesterday (Day 1)</button>
+          <button type="button" id="btnFillToday" class="btn-sm">Today</button>
+        </div>
+      </div>
+      <form id="drumForm" class="form-grid">
+        <div class="field">
+          <label for="drumNumber">Drum Number</label>
+          <select id="drumNumber"></select>
+        </div>
+        <div class="field">
+          <label for="drumFilledAt">Cow Dung Filled Date &amp; Time</label>
+          <input type="datetime-local" id="drumFilledAt" required />
+        </div>
+        <div class="field">
+          <label for="drumWormStatus">Earthworms Status</label>
+          <select id="drumWormStatus">
+            <option value="Worms Doing Duty">🪱 Worms Doing Duty</option>
+            <option value="Pre-Compost / Cooling">⏳ Pre-Compost / Cooling</option>
+            <option value="Ready to Harvest">✅ Ready to Harvest</option>
+          </select>
+        </div>
+        <div class="field" id="wormStartWrap">
+          <label for="drumWormStartedAt">Worms Duty Started</label>
+          <input type="datetime-local" id="drumWormStartedAt" />
+        </div>
+        <div class="field">
+          <label for="drumNote">Batch Note (optional)</label>
+          <input type="text" id="drumNote" placeholder="e.g. Jaggery + coconut shell aeration" />
+        </div>
+        <div class="field">
+          <button type="submit" class="btn-primary">Save Drum Status</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">10-Drum Compost Status &amp; Day Counter</div>
+          <div class="card-desc">Live day counter calculated from the cow dung fill timestamp.</div>
+        </div>
+      </div>
+      <div id="drumsGrid" class="drums-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Daily Compost Production Log</div>
+          <div class="card-desc">Grouped by date with exact timestamps.</div>
+        </div>
+      </div>
+      <div id="productionLogs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SALES -->
+  <section id="panel-sales" class="tab-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Sold Today</div>
+        <div id="kpiSoldToday" class="kpi-value">0 pkts</div>
+        <div id="kpiRevToday" class="kpi-sub">₹0 revenue today</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Packets Sold</div>
+        <div id="kpiTotalSold" class="kpi-value">0 pkts</div>
+        <div class="kpi-sub">All recorded sales</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Revenue</div>
+        <div id="kpiTotalRevenue" class="kpi-value">₹0</div>
+        <div class="kpi-sub">Wholesale ₹35 / Retail ₹50</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Record Packet Sale</div>
+          <div class="card-desc">Automatically deducts sold packets from the selected barrel and logs an inventory OUT entry.</div>
+        </div>
+      </div>
+      <form id="saleForm" class="form-grid">
+        <div class="field">
+          <label for="saleBarrel">Deduct From Barrel</label>
+          <select id="saleBarrel"></select>
+        </div>
+        <div class="field">
+          <label for="saleTier">Pricing Tier</label>
+          <select id="saleTier">
+            <option value="wholesale">Wholesale (₹35 / pkt)</option>
+            <option value="retail">Direct Retail (₹50 / pkt)</option>
+            <option value="custom">Custom Rate (₹)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="saleRate">Rate per Packet (₹)</label>
+          <input type="number" id="saleRate" min="1" step="1" value="35" required />
+        </div>
+        <div class="field">
+          <label for="saleQty">Packets Sold</label>
+          <input type="number" id="saleQty" min="1" value="2" required />
+        </div>
+        <div class="field">
+          <label for="saleBuyer">Buyer / Note (optional)</label>
+          <input type="text" id="saleBuyer" placeholder="e.g. Local nursery, walk-in customer" />
+        </div>
+        <div class="field">
+          <label for="saleDateTime">Sale Date &amp; Time</label>
+          <input type="datetime-local" id="saleDateTime" required />
+        </div>
+        <div class="field">
+          <button type="submit" class="btn-accent">Record Sale</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Sold Details List (Grouped by Day)</div>
+          <div class="card-desc">Shows exact packets sold, barrel deducted, rate, amount, and one-tap Undo.</div>
+        </div>
+      </div>
+      <div id="salesList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Cloud Sync Modal -->
+<div id="cloudModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div id="cloudModalTitle" class="modal-title">☁️ Firebase Cloud Sync Setup</div>
+      <button type="button" id="btnCloseCloud" class="btn-sm">✕</button>
+    </div>
+    <p class="card-desc" style="margin-bottom:10px;">
+      Paste your Firebase Web Config JSON (from Firebase Console → Project Settings → Your apps → Web app) to sync across your iPhone and laptop in real time.
+    </p>
+    <div class="field" style="margin-bottom:10px;">
+      <label for="workspaceIdInput">Workspace / Business Room ID</label>
+      <input type="text" id="workspaceIdInput" value="ak-organics-main" />
+    </div>
+    <div class="field" style="margin-bottom:12px;">
+      <label for="firebaseConfigInput">Firebase Web Config (JSON)</label>
+      <textarea id="firebaseConfigInput" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+      <button type="button" id="btnDisconnectCloud" class="btn-danger-soft btn-sm">Disconnect Cloud</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="btnSyncNow" class="btn-sm">Sync Now</button>
+        <button type="button" id="btnSaveCloud" class="btn-primary btn-sm">Save &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var STORAGE_KEY = "ak_organics_state_v1";
+  var CLOUD_CFG_KEY = "ak_organics_firebase_cfg_v1";
+  var PACKET_KG = 2;
+  var DEFAULT_BARREL_COUNT = 5;
+  var MAX_DRUMS = 10;
+
+  var memoryFallbackState = null;
+  var firestoreDb = null;
+  var unsubscribeSnapshot = null;
+  var isApplyingRemote = false;
+
+  function makeInitialState() {
+    var barrels = [];
+    for (var i = 1; i <= DEFAULT_BARREL_COUNT; i++) {
+      barrels.push({ id: i, name: "Barrel #" + i, packets: 0 });
+    }
+    var drums = [];
+    for (var d = 1; d <= MAX_DRUMS; d++) {
+      drums.push({
+        drumNumber: d,
+        active: false,
+        status: "Empty",
+        filledAt: null,
+        wormsStartedAt: null,
+        note: ""
+      });
+    }
+    return {
+      barrels: barrels,
+      movements: [],
+      drums: drums,
+      productionLogs: [],
+      sales: [],
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  var state = makeInitialState();
+
+  function readStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+  }
+
+  function removeStorage(key) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  function loadLocalState() {
+    var raw = readStorage(STORAGE_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.barrels) && Array.isArray(parsed.drums)) {
+          memoryFallbackState = parsed;
+          return parsed;
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+    if (memoryFallbackState) return memoryFallbackState;
+    var init = makeInitialState();
+    memoryFallbackState = init;
+    return init;
+  }
+
+  function persistState(pushCloud) {
+    if (pushCloud === undefined) pushCloud = true;
+    state.updatedAt = new Date().toISOString();
+    memoryFallbackState = state;
+    writeStorage(STORAGE_KEY, JSON.stringify(state));
+    renderAll();
+    if (pushCloud && !isApplyingRemote) {
+      pushToFirestore();
+    }
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2400);
+  }
+
+  function toLocalInputValue(dateObj) {
+    var d = new Date(dateObj.getTime() - dateObj.getTimezoneOffset() * 60000);
+    return d.toISOString().slice(0, 16);
+  }
+
+  function formatDateKey(isoStr) {
+    var d = new Date(isoStr);
+    if (isNaN(d.getTime())) return "Unknown Date";
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function formatFriendlyDay(dateKey) {
+    var todayKey = formatDateKey(new Date().toISOString());
+    var yest = new Date();
+    yest.setDate(yest.getDate() - 1);
+    var yestKey = formatDateKey(yest.toISOString());
+    if (dateKey === todayKey) return "Today (" + dateKey + ")";
+    if (dateKey === yestKey) return "Yesterday (" + dateKey + ")";
+    return dateKey;
+  }
+
+  function formatTimeOnly(isoStr) {
+    var d = new Date(isoStr);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function calcDaysElapsed(isoStr) {
+    if (!isoStr) return 0;
+    var start = new Date(isoStr).getTime();
+    if (isNaN(start)) return 0;
+    var diffMs = Date.now() - start;
+    if (diffMs < 0) return 1;
+    return Math.max(1, Math.floor(diffMs / 86400000) + 1);
+  }
+
+  function switchTab(tabName) {
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.dataset.tab === tabName) {
+        b.classList.add("active");
+      } else {
+        b.classList.remove("active");
+      }
+    }
+    var panels = document.querySelectorAll(".tab-panel");
+    for (var j = 0; j < panels.length; j++) {
+      var p = panels[j];
+      if (p.id === "panel-" + tabName) {
+        p.classList.add("active");
+      } else {
+        p.classList.remove("active");
+      }
+    }
+  }
+
+  function addBarrel() {
+    var nextId = state.barrels.length + 1;
+    state.barrels.push({ id: nextId, name: "Barrel #" + nextId, packets: 0 });
+    persistState(true);
+    showToast("Added Barrel #" + nextId);
+  }
+
+  function quickAdjustBarrel(barrelId, delta) {
+    var barrel = state.barrels.find(function (b) { return b.id === barrelId; });
+    if (!barrel) return;
+    if (delta < 0 && barrel.packets + delta < 0) {
+      showToast("Not enough packets in " + barrel.name);
+      return;
+    }
+    barrel.packets += delta;
+    state.movements.unshift({
+      id: "mov_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      barrelId: barrel.id,
+      barrelName: barrel.name,
+      type: delta > 0 ? "IN" : "OUT",
+      qty: Math.abs(delta),
+      note: "Quick tap adjustment",
+      timestamp: new Date().toISOString()
+    });
+    persistState(true);
+  }
+
+  function handleMovementSubmit(e) {
+    e.preventDefault();
+    var barrelId = Number(document.getElementById("movBarrel").value);
+    var type = document.getElementById("movType").value;
+    var qty = Number(document.getElementById("movQty").value);
+    var note = document.getElementById("movNote").value.trim();
+    var dtVal = document.getElementById("movDateTime").value;
+    if (!qty || qty < 1) return;
+
+    var barrel = state.barrels.find(function (b) { return b.id === barrelId; });
+    if (!barrel) return;
+
+    if (type === "OUT" && barrel.packets < qty) {
+      showToast("Only " + barrel.packets + " pkts in " + barrel.name);
+      return;
+    }
+
+    barrel.packets += type === "IN" ? qty : -qty;
+    var ts = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+    state.movements.unshift({
+      id: "mov_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      barrelId: barrel.id,
+      barrelName: barrel.name,
+      type: type,
+      qty: qty,
+      note: note || (type === "IN" ? "Added to barrel" : "Removed from barrel"),
+      timestamp: ts
+    });
+    document.getElementById("movNote").value = "";
+    persistState(true);
+    showToast((type === "IN" ? "Added " : "Removed ") + qty + " pkt(s) in " + barrel.name);
+  }
+
+  function undoMovement(movId) {
+    var idx = state.movements.findIndex(function (m) { return m.id === movId; });
+    if (idx === -1) return;
+    var mov = state.movements[idx];
+    var barrel = state.barrels.find(function (b) { return b.id === mov.barrelId; });
+    if (barrel) {
+      var revertDelta = mov.type === "IN" ? -mov.qty : mov.qty;
+      if (barrel.packets + revertDelta < 0) {
+        showToast("Cannot undo: barrel stock would go below 0");
+        return;
+      }
+      barrel.packets += revertDelta;
+    }
+    state.movements.splice(idx, 1);
+    persistState(true);
+    showToast("Movement undone");
+  }
+
+  function setFillShortcut(mode) {
+    var now = new Date();
+    if (mode === "yesterday") {
+      now.setDate(now.getDate() - 1);
+    }
+    document.getElementById("drumFilledAt").value = toLocalInputValue(now);
+    var wormInput = document.getElementById("drumWormStartedAt");
+    if (wormInput && !wormInput.value) {
+      wormInput.value = toLocalInputValue(new Date());
+    }
+  }
+
+  function toggleWormDateField() {
+    var statusEl = document.getElementById("drumWormStatus");
+    var wrap = document.getElementById("wormStartWrap");
+    if (statusEl && wrap) {
+      wrap.style.display = statusEl.value === "Worms Doing Duty" ? "flex" : "none";
+    }
+  }
+
+  function handleDrumSubmit(e) {
+    e.preventDefault();
+    var drumNum = Number(document.getElementById("drumNumber").value);
+    var filledInput = document.getElementById("drumFilledAt").value;
+    var status = document.getElementById("drumWormStatus").value;
+    var wormInput = document.getElementById("drumWormStartedAt").value;
+    var note = document.getElementById("drumNote").value.trim();
+
+    var drum = state.drums.find(function (d) { return d.drumNumber === drumNum; });
+    if (!drum) return;
+
+    var filledIso = filledInput ? new Date(filledInput).toISOString() : new Date().toISOString();
+    drum.active = true;
+    drum.status = status;
+    drum.filledAt = filledIso;
+    if (status === "Worms Doing Duty") {
+      drum.wormsStartedAt = wormInput ? new Date(wormInput).toISOString() : new Date().toISOString();
+    }
+    if (note) {
+      drum.note = note;
+    }
+
+    state.productionLogs.unshift({
+      id: "prod_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      drumNumber: drumNum,
+      status: status,
+      note: note || "Updated Drum #" + drumNum + " (" + status + ")",
+      timestamp: new Date().toISOString()
+    });
+
+    document.getElementById("drumNote").value = "";
+    persistState(true);
+    showToast("Drum #" + drumNum + " saved (" + status + ")");
+  }
+
+  function quickDrumAction(drumNum, action) {
+    var drum = state.drums.find(function (d) { return d.drumNumber === drumNum; });
+    if (!drum) return;
+    var nowIso = new Date().toISOString();
+
+    if (action === "worms") {
+      drum.active = true;
+      drum.status = "Worms Doing Duty";
+      if (!drum.filledAt) drum.filledAt = nowIso;
+      drum.wormsStartedAt = nowIso;
+      state.productionLogs.unshift({
+        id: "prod_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        drumNumber: drumNum,
+        status: drum.status,
+        note: "Earthworms started duty in Drum #" + drumNum,
+        timestamp: nowIso
+      });
+    } else if (action === "ready") {
+      drum.active = true;
+      drum.status = "Ready to Harvest";
+      state.productionLogs.unshift({
+        id: "prod_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        drumNumber: drumNum,
+        status: drum.status,
+        note: "Drum #" + drumNum + " marked ready to harvest",
+        timestamp: nowIso
+      });
+    } else if (action === "clear") {
+      drum.active = false;
+      drum.status = "Empty";
+      drum.filledAt = null;
+      drum.wormsStartedAt = null;
+      drum.note = "";
+      state.productionLogs.unshift({
+        id: "prod_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        drumNumber: drumNum,
+        status: "Empty",
+        note: "Drum #" + drumNum + " harvested & cleared",
+        timestamp: nowIso
+      });
+    }
+    persistState(true);
+  }
+
+  function syncRateFromTier() {
+    var tier = document.getElementById("saleTier").value;
+    var rateEl = document.getElementById("saleRate");
+    if (tier === "wholesale") rateEl.value = 35;
+    else if (tier === "retail") rateEl.value = 50;
+  }
+
+  function handleSaleSubmit(e) {
+    e.preventDefault();
+    var barrelId = Number(document.getElementById("saleBarrel").value);
+    var tier = document.getElementById("saleTier").value;
+    var rate = Number(document.getElementById("saleRate").value);
+    var qty = Number(document.getElementById("saleQty").value);
+    var buyer = document.getElementById("saleBuyer").value.trim();
+    var dtVal = document.getElementById("saleDateTime").value;
+
+    if (!qty || qty < 1 || !rate || rate < 1) return;
+    var barrel = state.barrels.find(function (b) { return b.id === barrelId; });
+    if (!barrel) return;
+
+    if (barrel.packets < qty) {
+      showToast("Only " + barrel.packets + " pkts available in " + barrel.name);
+      return;
+    }
+
+    barrel.packets -= qty;
+    var ts = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+    var amount = qty * rate;
+    var saleId = "sale_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+
+    state.sales.unshift({
+      id: saleId,
+      barrelId: barrel.id,
+      barrelName: barrel.name,
+      tier: tier,
+      rate: rate,
+      qty: qty,
+      amount: amount,
+      buyer: buyer || (tier === "wholesale" ? "Wholesale Sale" : tier === "retail" ? "Retail Sale" : "Sale"),
+      timestamp: ts
+    });
+
+    state.movements.unshift({
+      id: "mov_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      saleRefId: saleId,
+      barrelId: barrel.id,
+      barrelName: barrel.name,
+      type: "OUT",
+      qty: qty,
+      note: "Sold " + qty + " pkt(s) @ ₹" + rate + " (" + (buyer || tier) + ")",
+      timestamp: ts
+    });
+
+    document.getElementById("saleBuyer").value = "";
+    persistState(true);
+    showToast("Sold " + qty + " pkt(s) from " + barrel.name + " (₹" + amount + ")");
+  }
+
+  function undoSale(saleId) {
+    var idx = state.sales.findIndex(function (s) { return s.id === saleId; });
+    if (idx === -1) return;
+    var sale = state.sales[idx];
+    var barrel = state.barrels.find(function (b) { return b.id === sale.barrelId; });
+    if (barrel) {
+      barrel.packets += sale.qty;
+    }
+    state.sales.splice(idx, 1);
+    state.movements = state.movements.filter(function (m) { return m.saleRefId !== saleId; });
+    persistState(true);
+    showToast("Sale undone; " + sale.qty + " pkt(s) restored to " + sale.barrelName);
+  }
+
+  function startFresh() {
+    var ok = window.confirm("Reset all barrels, drums, movements, and sales to 0?");
+    if (!ok) return;
+    state = makeInitialState();
+    persistState(true);
+    showToast("Reset to fresh (0)");
+  }
+
+  function exportCSV() {
+    var rows = [
+      ["Section", "Date", "Time", "Item / Barrel / Drum", "Details", "Packets", "Amount (INR)"]
+    ];
+    state.movements.forEach(function (m) {
+      rows.push([
+        "Inventory Movement",
+        formatDateKey(m.timestamp),
+        formatTimeOnly(m.timestamp),
+        m.barrelName,
+        m.type + " - " + m.note,
+        m.type === "IN" ? m.qty : -m.qty,
+        ""
+      ]);
+    });
+    state.sales.forEach(function (s) {
+      rows.push([
+        "Sale",
+        formatDateKey(s.timestamp),
+        formatTimeOnly(s.timestamp),
+        s.barrelName,
+        s.buyer + " (" + s.tier + " @ ₹" + s.rate + ")",
+        -s.qty,
+        s.amount
+      ]);
+    });
+    state.productionLogs.forEach(function (p) {
+      rows.push([
+        "Compost Drum",
+        formatDateKey(p.timestamp),
+        formatTimeOnly(p.timestamp),
+        "Drum #" + p.drumNumber,
+        p.status + " - " + p.note,
+        "",
+        ""
+      ]);
+    });
+
+    var csvContent = rows
+      .map(function (r) {
+        return r.map(function (cell) {
+          return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"';
+        }).join(",");
+      })
+      .join("\n");
+
+    var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "ak-organics-" + formatDateKey(new Date().toISOString()) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("CSV exported");
+  }
+
+  function populateSelectOptions() {
+    var barrelSelects = [
+      document.getElementById("movBarrel"),
+      document.getElementById("saleBarrel")
+    ];
+    barrelSelects.forEach(function (sel) {
+      if (!sel) return;
+      var prev = sel.value;
+      sel.innerHTML = state.barrels
+        .map(function (b) {
+          return '<option value="' + b.id + '">' + b.name + " (" + b.packets + " pkts)</option>";
+        })
+        .join("");
+      if (prev && state.barrels.some(function (b) { return String(b.id) === String(prev); })) {
+        sel.value = prev;
+      }
+    });
+
+    var drumSel = document.getElementById("drumNumber");
+    if (drumSel && drumSel.options.length === 0) {
+      var opts = "";
+      for (var i = 1; i <= MAX_DRUMS; i++) {
+        opts += '<option value="' + i + '">Compost Drum #' + i + "</option>";
+      }
+      drumSel.innerHTML = opts;
+    }
+  }
+
+  function renderAll() {
+    populateSelectOptions();
+
+    var totalPackets = state.barrels.reduce(function (sum, b) { return sum + Number(b.packets || 0); }, 0);
+    var totalWeight = totalPackets * PACKET_KG;
+    var barrelCount = state.barrels.length;
+    var todayKey = formatDateKey(new Date().toISOString());
+
+    var addedToday = state.movements
+      .filter(function (m) { return m.type === "IN" && formatDateKey(m.timestamp) === todayKey; })
+      .reduce(function (sum, m) { return sum + Number(m.qty || 0); }, 0);
+
+    var outToday = state.movements
+      .filter(function (m) { return m.type === "OUT" && formatDateKey(m.timestamp) === todayKey; })
+      .reduce(function (sum, m) { return sum + Number(m.qty || 0); }, 0);
+
+    document.getElementById("kpiTotalPackets").textContent = totalPackets + " pkts";
+    document.getElementById("kpiTotalBarrels").textContent = "Across " + barrelCount + " barrels (" + PACKET_KG + " kg/pkt)";
+    document.getElementById("kpiTotalWeight").textContent = totalWeight + " kg";
+    document.getElementById("kpiWeightSub").textContent = "All " + barrelCount + " barrels included (" + totalWeight + " kg)";
+    document.getElementById("kpiAddedToday").textContent = addedToday + " pkts";
+    document.getElementById("kpiOutToday").textContent = outToday + " pkts";
+    document.getElementById("tabInvMeta").textContent = totalPackets + " pkts · " + barrelCount + " barrels";
+
+    var barrelGrid = document.getElementById("barrelGrid");
+    barrelGrid.innerHTML = "";
+    state.barrels.forEach(function (b) {
+      var card = document.createElement("div");
+      card.className = "barrel-card";
+
+      var top = document.createElement("div");
+      top.className = "barrel-top";
+      top.innerHTML = '<span class="barrel-name">' + b.name + '</span><span class="barrel-cap">200L</span>';
+
+      var count = document.createElement("div");
+      count.className = "barrel-count";
+      count.textContent = b.packets + " pkts";
+
+      var weight = document.createElement("div");
+      weight.className = "barrel-weight";
+      weight.textContent = (b.packets * PACKET_KG) + " kg total";
+
+      var ctrls = document.createElement("div");
+      ctrls.className = "barrel-controls";
+
+      var btnMinus = document.createElement("button");
+      btnMinus.type = "button";
+      btnMinus.textContent = "-1";
+      btnMinus.addEventListener("click", function () { quickAdjustBarrel(b.id, -1); });
+
+      var btnPlus = document.createElement("button");
+      btnPlus.type = "button";
+      btnPlus.className = "btn-primary";
+      btnPlus.textContent = "+1";
+      btnPlus.addEventListener("click", function () { quickAdjustBarrel(b.id, 1); });
+
+      ctrls.appendChild(btnMinus);
+      ctrls.appendChild(btnPlus);
+
+      card.appendChild(top);
+      card.appendChild(count);
+      card.appendChild(weight);
+      card.appendChild(ctrls);
+      barrelGrid.appendChild(card);
+    });
+
+    var invLogsEl = document.getElementById("inventoryLogs");
+    invLogsEl.innerHTML = "";
+    if (state.movements.length === 0) {
+      invLogsEl.innerHTML = '<div class="empty-note">No packet movements logged yet.</div>';
+    } else {
+      var groups = {};
+      state.movements.forEach(function (m) {
+        var dk = formatDateKey(m.timestamp);
+        if (!groups[dk]) groups[dk] = [];
+        groups[dk].push(m);
+      });
+      Object.keys(groups).forEach(function (dk) {
+        var grp = document.createElement("div");
+        grp.className = "day-group";
+        grp.innerHTML = '<div class="day-group-header"><span>' + formatFriendlyDay(dk) + "</span><span>" + groups[dk].length + " entry(s)</span></div>";
+        groups[dk].forEach(function (m) {
+          var item = document.createElement("div");
+          item.className = "log-item";
+          var left = document.createElement("div");
+          left.innerHTML = '<span class="' + (m.type === "IN" ? "badge-in" : "badge-out") + '">' + (m.type === "IN" ? "+ IN" : "- OUT") + "</span> " +
+            "<strong>" + m.qty + " pkt(s)</strong> · " + m.barrelName +
+            ' <span class="card-desc">(' + m.note + ")</span>";
+
+          var right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.alignItems = "center";
+          right.style.gap = "8px";
+          var tm = document.createElement("span");
+          tm.className = "card-desc";
+          tm.textContent = formatTimeOnly(m.timestamp);
+
+          var undoBtn = document.createElement("button");
+          undoBtn.type = "button";
+          undoBtn.className = "btn-sm";
+          undoBtn.textContent = "Undo";
+          undoBtn.addEventListener("click", function () { undoMovement(m.id); });
+
+          right.appendChild(tm);
+          right.appendChild(undoBtn);
+          item.appendChild(left);
+          item.appendChild(right);
+          grp.appendChild(item);
+        });
+        invLogsEl.appendChild(grp);
+      });
+    }
+
+    var activeDrums = state.drums.filter(function (d) { return d.active; }).length;
+    var wormsDutyCount = state.drums.filter(function (d) { return d.active && d.status === "Worms Doing Duty"; }).length;
+    var readyCount = state.drums.filter(function (d) { return d.active && d.status === "Ready to Harvest"; }).length;
+
+    document.getElementById("kpiActiveDrums").textContent = String(activeDrums);
+    document.getElementById("kpiWormsDuty").textContent = String(wormsDutyCount);
+    document.getElementById("kpiReadyDrums").textContent = String(readyCount);
+    document.getElementById("tabProdMeta").textContent = activeDrums + " active · " + wormsDutyCount + " worms";
+
+    var drumsGrid = document.getElementById("drumsGrid");
+    drumsGrid.innerHTML = "";
+    state.drums.forEach(function (d) {
+      var dayNum = d.active && d.filledAt ? calcDaysElapsed(d.filledAt) : 0;
+      var statusClass = "status-empty";
+      var statusLabel = "Empty / Idle";
+      if (d.active) {
+        if (d.status === "Worms Doing Duty") {
+          statusClass = "status-worms";
+          statusLabel = "🪱 Worms Doing Duty";
+        } else if (d.status === "Ready to Harvest") {
+          statusClass = "status-ready";
+          statusLabel = "✅ Ready to Harvest";
+        } else {
+          statusClass = "status-cooling";
+          statusLabel = "⏳ " + d.status;
+        }
+      }
+
+      var card = document.createElement("div");
+      card.className = "drum-card";
+      card.innerHTML =
+        '<div class="drum-head"><span class="drum-title">Compost Drum #' + d.drumNumber + "</span>" +
+        (d.active
+          ? '<span class="day-badge">Day ' + dayNum + "</span>"
+          : '<span class="day-badge" style="background:#eef2ef; color:#5c6b5e; border-color:#dce4d8;">Idle</span>') +
+        "</div>" +
+        '<span class="status-pill ' + statusClass + '">' + statusLabel + "</span>" +
+        '<div class="drum-meta">' +
+        (d.active && d.filledAt
+          ? "Filled: <strong>" + formatFriendlyDay(formatDateKey(d.filledAt)) + "</strong> at " + formatTimeOnly(d.filledAt)
+          : "No active cow dung batch") +
+        "</div>" +
+        (d.active && d.wormsStartedAt && d.status === "Worms Doing Duty"
+          ? '<div class="drum-meta">Worms on duty since: ' + formatFriendlyDay(formatDateKey(d.wormsStartedAt)) + " (" + formatTimeOnly(d.wormsStartedAt) + ")</div>"
+          : "") +
+        (d.note ? '<div class="drum-meta">Note: ' + d.note + "</div>" : "");
+
+      var acts = document.createElement("div");
+      acts.className = "drum-actions";
+
+      var bWorms = document.createElement("button");
+      bWorms.type = "button";
+      bWorms.className = "btn-sm";
+      bWorms.textContent = "🪱 Worms Duty";
+      bWorms.addEventListener("click", function () { quickDrumAction(d.drumNumber, "worms"); });
+
+      var bReady = document.createElement("button");
+      bReady.type = "button";
+      bReady.className = "btn-sm";
+      bReady.textContent = "✅ Ready";
+      bReady.addEventListener("click", function () { quickDrumAction(d.drumNumber, "ready"); });
+
+      acts.appendChild(bWorms);
+      acts.appendChild(bReady);
+
+      if (d.active) {
+        var bClear = document.createElement("button");
+        bClear.type = "button";
+        bClear.className = "btn-sm btn-danger-soft";
+        bClear.textContent = "Harvest / Clear";
+        bClear.addEventListener("click", function () { quickDrumAction(d.drumNumber, "clear"); });
+        acts.appendChild(bClear);
+      }
+
+      card.appendChild(acts);
+      drumsGrid.appendChild(card);
+    });
+
+    var prodLogsEl = document.getElementById("productionLogs");
+    prodLogsEl.innerHTML = "";
+    if (state.productionLogs.length === 0) {
+      prodLogsEl.innerHTML = '<div class="empty-note">No compost drum updates logged yet.</div>';
+    } else {
+      var pGroups = {};
+      state.productionLogs.forEach(function (p) {
+        var dk = formatDateKey(p.timestamp);
+        if (!pGroups[dk]) pGroups[dk] = [];
+        pGroups[dk].push(p);
+      });
+      Object.keys(pGroups).forEach(function (dk) {
+        var grp = document.createElement("div");
+        grp.className = "day-group";
+        grp.innerHTML = '<div class="day-group-header"><span>' + formatFriendlyDay(dk) + "</span><span>" + pGroups[dk].length + " log(s)</span></div>";
+        pGroups[dk].forEach(function (p) {
+          var item = document.createElement("div");
+          item.className = "log-item";
+          item.innerHTML = '<div><strong>Drum #' + p.drumNumber + '</strong> · <span class="badge-in">' + p.status + '</span> <span class="card-desc">' + p.note + '</span></div><span class="card-desc">' + formatTimeOnly(p.timestamp) + "</span>";
+          grp.appendChild(item);
+        });
+        prodLogsEl.appendChild(grp);
+      });
+    }
+
+    var totalSold = state.sales.reduce(function (sum, s) { return sum + Number(s.qty || 0); }, 0);
+    var totalRevenue = state.sales.reduce(function (sum, s) { return sum + Number(s.amount || 0); }, 0);
+    var soldTodayList = state.sales.filter(function (s) { return formatDateKey(s.timestamp) === todayKey; });
+    var soldTodayQty = soldTodayList.reduce(function (sum, s) { return sum + Number(s.qty || 0); }, 0);
+    var soldTodayRev = soldTodayList.reduce(function (sum, s) { return sum + Number(s.amount || 0); }, 0);
+
+    document.getElementById("kpiSoldToday").textContent = soldTodayQty + " pkts";
+    document.getElementById("kpiRevToday").textContent = "₹" + soldTodayRev + " revenue today";
+    document.getElementById("kpiTotalSold").textContent = totalSold + " pkts";
+    document.getElementById("kpiTotalRevenue").textContent = "₹" + totalRevenue;
+    document.getElementById("tabSalesMeta").textContent = totalSold + " sold · ₹" + totalRevenue;
+
+    var salesListEl = document.getElementById("salesList");
+    salesListEl.innerHTML = "";
+    if (state.sales.length === 0) {
+      salesListEl.innerHTML = '<div class="empty-note">No sales recorded yet.</div>';
+    } else {
+      var sGroups = {};
+      state.sales.forEach(function (s) {
+        var dk = formatDateKey(s.timestamp);
+        if (!sGroups[dk]) sGroups[dk] = [];
+        sGroups[dk].push(s);
+      });
+      Object.keys(sGroups).forEach(function (dk) {
+        var dayItems = sGroups[dk];
+        var dayPkts = dayItems.reduce(function (a, b) { return a + Number(b.qty || 0); }, 0);
+        var dayAmt = dayItems.reduce(function (a, b) { return a + Number(b.amount || 0); }, 0);
+        var grp = document.createElement("div");
+        grp.className = "day-group";
+        grp.innerHTML = '<div class="day-group-header"><span>' + formatFriendlyDay(dk) + "</span><span>" + dayPkts + " pkts sold · ₹" + dayAmt + "</span></div>";
+        dayItems.forEach(function (s) {
+          var item = document.createElement("div");
+          item.className = "log-item";
+          var left = document.createElement("div");
+          left.innerHTML = "<strong>" + s.qty + " pkt(s)</strong> from <strong>" + s.barrelName + "</strong> · <strong>₹" + s.amount + "</strong>" +
+            ' <span class="card-desc">(@ ₹' + s.rate + " · " + s.buyer + ")</span>";
+
+          var right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.alignItems = "center";
+          right.style.gap = "8px";
+          var tm = document.createElement("span");
+          tm.className = "card-desc";
+          tm.textContent = formatTimeOnly(s.timestamp);
+
+          var undoBtn = document.createElement("button");
+          undoBtn.type = "button";
+          undoBtn.className = "btn-sm";
+          undoBtn.textContent = "Undo";
+          undoBtn.addEventListener("click", function () { undoSale(s.id); });
+
+          right.appendChild(tm);
+          right.appendChild(undoBtn);
+          item.appendChild(left);
+          item.appendChild(right);
+          grp.appendChild(item);
+        });
+        salesListEl.appendChild(grp);
+      });
+    }
+  }
+
+  function updateSyncPill(isLive, label) {
+    var pill = document.getElementById("syncPill");
+    var txt = document.getElementById("syncStatusText");
+    if (pill) pill.classList.toggle("live", Boolean(isLive));
+    if (txt) txt.textContent = label;
+  }
+
+  function openCloudModal() {
+    var saved = readStorage(CLOUD_CFG_KEY);
+    if (saved) {
+      try {
+        var parsed = JSON.parse(saved);
+        document.getElementById("workspaceIdInput").value = parsed.workspaceId || "ak-organics-main";
+        document.getElementById("firebaseConfigInput").value = parsed.configJson || "";
+      } catch (e) {
+        // Ignore
+      }
+    }
+    document.getElementById("cloudModal").classList.add("open");
+  }
+
+  function closeCloudModal() {
+    document.getElementById("cloudModal").classList.remove("open");
+  }
+
+  function loadFirebaseSDK() {
+    return new Promise(function (resolve, reject) {
+      if (window.firebase && window.firebase.firestore) {
+        resolve(window.firebase);
+        return;
+      }
+      var existing = document.getElementById("firebase-compat-sdk");
+      if (existing) {
+        existing.addEventListener("load", function () { resolve(window.firebase); });
+        existing.addEventListener("error", reject);
+        return;
+      }
+      var s1 = document.createElement("script");
+      s1.id = "firebase-compat-sdk";
+      s1.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+      s1.onload = function () {
+        var s2 = document.createElement("script");
+        s2.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js";
+        s2.onload = function () { resolve(window.firebase); };
+        s2.onerror = reject;
+        document.head.appendChild(s2);
+      };
+      s1.onerror = reject;
+      document.head.appendChild(s1);
+    });
+  }
+
+  function connectFirestoreFromSaved() {
+    var raw = readStorage(CLOUD_CFG_KEY);
+    if (!raw) return Promise.resolve(false);
+    try {
+      var parsed = JSON.parse(raw);
+      var cfg = JSON.parse(parsed.configJson);
+      var workspaceId = (parsed.workspaceId || "ak-organics-main").trim();
+      updateSyncPill(false, "Connecting...");
+      return loadFirebaseSDK().then(function (fb) {
+        var appName = "ak_organics_app_" + workspaceId;
+        var app;
+        try {
+          app = fb.app(appName);
+        } catch (e) {
+          app = fb.initializeApp(cfg, appName);
+        }
+        firestoreDb = app.firestore();
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+        }
+        var docRef = firestoreDb.collection("ak_organics_workspaces").doc(workspaceId);
+        unsubscribeSnapshot = docRef.onSnapshot(
+          function (doc) {
+            if (doc.exists) {
+              var remoteData = doc.data();
+              if (remoteData && Array.isArray(remoteData.barrels) && Array.isArray(remoteData.drums)) {
+                var localTime = new Date(state.updatedAt || 0).getTime();
+                var remoteTime = new Date(remoteData.updatedAt || 0).getTime();
+                if (remoteTime >= localTime) {
+                  isApplyingRemote = true;
+                  state = remoteData;
+                  memoryFallbackState = state;
+                  writeStorage(STORAGE_KEY, JSON.stringify(state));
+                  renderAll();
+                  isApplyingRemote = false;
+                }
+              }
+            } else {
+              docRef.set(state).catch(function () {});
+            }
+            updateSyncPill(true, "Cloud Synced (Live)");
+          },
+          function () {
+            updateSyncPill(false, "Cloud Offline (Local)");
+          }
+        );
+        return true;
+      }).catch(function () {
+        updateSyncPill(false, "Local Only");
+        return false;
+      });
+    } catch (err) {
+      updateSyncPill(false, "Local Only");
+      return Promise.resolve(false);
+    }
+  }
+
+  function pushToFirestore() {
+    if (!firestoreDb) return Promise.resolve();
+    var raw = readStorage(CLOUD_CFG_KEY);
+    if (!raw) return Promise.resolve();
+    try {
+      var parsed = JSON.parse(raw);
+      var workspaceId = (parsed.workspaceId || "ak-organics-main").trim();
+      return firestoreDb.collection("ak_organics_workspaces").doc(workspaceId).set(state).then(function () {
+        updateSyncPill(true, "Cloud Synced (Live)");
+      }).catch(function () {
+        updateSyncPill(false, "Sync Pending (Local)");
+      });
+    } catch (e) {
+      updateSyncPill(false, "Sync Pending (Local)");
+      return Promise.resolve();
+    }
+  }
+
+  function saveAndConnectCloud() {
+    var workspaceId = document.getElementById("workspaceIdInput").value.trim() || "ak-organics-main";
+    var configJson = document.getElementById("firebaseConfigInput").value.trim();
+    try {
+      JSON.parse(configJson);
+    } catch (e) {
+      showToast("Please paste valid Firebase config JSON");
+      return;
+    }
+    writeStorage(CLOUD_CFG_KEY, JSON.stringify({ workspaceId: workspaceId, configJson: configJson }));
+    closeCloudModal();
+    connectFirestoreFromSaved().then(function (ok) {
+      if (ok) {
+        pushToFirestore();
+        showToast("Connected to Firebase Cloud Sync");
+      } else {
+        showToast("Saved config; check Firebase keys/network");
+      }
+    });
+  }
+
+  function syncNow() {
+    if (!firestoreDb) {
+      connectFirestoreFromSaved().then(function (ok) {
+        if (!ok) {
+          showToast("Configure Cloud Sync first");
+          return;
+        }
+        pushToFirestore().then(function () { showToast("Synced with cloud"); });
+      });
+      return;
+    }
+    pushToFirestore().then(function () { showToast("Synced with cloud"); });
+  }
+
+  function disconnectCloud() {
+    if (unsubscribeSnapshot) {
+      unsubscribeSnapshot();
+      unsubscribeSnapshot = null;
+    }
+    firestoreDb = null;
+    removeStorage(CLOUD_CFG_KEY);
+    updateSyncPill(false, "Local Only");
+    closeCloudModal();
+    showToast("Disconnected cloud sync (using Local Only)");
+  }
+
+  function bindEvents() {
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < tabBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.dataset.tab);
+        });
+      })(tabBtns[i]);
+    }
+
+    document.getElementById("btnOpenCloud").addEventListener("click", openCloudModal);
+    document.getElementById("btnCloseCloud").addEventListener("click", closeCloudModal);
+    document.getElementById("btnExportCsv").addEventListener("click", exportCSV);
+    document.getElementById("btnStartFresh").addEventListener("click", startFresh);
+    document.getElementById("btnAddBarrel").addEventListener("click", addBarrel);
+    document.getElementById("movementForm").addEventListener("submit", handleMovementSubmit);
+    document.getElementById("btnFillYesterday").addEventListener("click", function () { setFillShortcut("yesterday"); });
+    document.getElementById("btnFillToday").addEventListener("click", function () { setFillShortcut("today"); });
+    document.getElementById("drumWormStatus").addEventListener("change", toggleWormDateField);
+    document.getElementById("drumForm").addEventListener("submit", handleDrumSubmit);
+    document.getElementById("saleTier").addEventListener("change", syncRateFromTier);
+    document.getElementById("saleForm").addEventListener("submit", handleSaleSubmit);
+    document.getElementById("btnDisconnectCloud").addEventListener("click", disconnectCloud);
+    document.getElementById("btnSyncNow").addEventListener("click", syncNow);
+    document.getElementById("btnSaveCloud").addEventListener("click", saveAndConnectCloud);
+  }
+
+  function bootApp() {
+    state = loadLocalState();
+    var nowStr = toLocalInputValue(new Date());
+    var movDt = document.getElementById("movDateTime");
+    var drumDt = document.getElementById("drumFilledAt");
+    var wormDt = document.getElementById("drumWormStartedAt");
+    var saleDt = document.getElementById("saleDateTime");
+    if (movDt) movDt.value = nowStr;
+    if (drumDt) drumDt.value = nowStr;
+    if (wormDt) wormDt.value = nowStr;
+    if (saleDt) saleDt.value = nowStr;
+    bindEvents();
+    toggleWormDateField();
+    renderAll();
+    connectFirestoreFromSaved();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootApp);
+  } else {
+    bootApp();
+  }
+})();
+</script>
+</body>
+</html>
